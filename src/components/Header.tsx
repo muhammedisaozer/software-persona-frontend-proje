@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { SortOption } from '../interfaces/Book'
+import Logo from './Logo'
 
 interface HeaderProps {
   onAddClick: () => void
@@ -33,10 +34,9 @@ export default function Header({ onAddClick, search, onSearchChange, sort, onSor
       }`}
     >
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-3 px-4 py-3 sm:px-8 sm:py-4">
-        <div className="flex items-center gap-2.5">
-          <img src="/favicon.svg" alt="" className="h-9 w-9" />
-          <h1 className="font-serif text-2xl font-extrabold tracking-tight text-white">Kitaplığım</h1>
-        </div>
+        <h1>
+          <Logo />
+        </h1>
 
         <div className="order-3 flex w-full gap-2 sm:order-none sm:ml-auto sm:w-auto">
           <label className="relative flex-1 sm:w-60 sm:flex-none">

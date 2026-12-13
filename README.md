@@ -1,4 +1,6 @@
-# 📚 Kitaplığım
+<img src="public/favicon.svg" width="40" align="left" alt="" />
+
+# Kitaplığım
 
 Okuduğun, okumakta olduğun ve okumak istediğin kitapları takip edebileceğin bir kitaplık uygulaması.
 Web Geliştirme; JavaScript eğitimi bitirme projesi olarak hazırlanmıştır.
