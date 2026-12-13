@@ -12,8 +12,8 @@ Web Geliştirme; JavaScript eğitimi bitirme projesi olarak hazırlanmıştır.
 | İşlem | Nasıl yapılır |
 |---|---|
 | ➕ **Ekle** | "Kitap Ekle" butonu. Open Library'de arama yaparak kitap adı, yazar, sayfa sayısı ve kapak otomatik doldurulabilir. |
-| 📋 **Listele** | Kitaplar kart olarak listelenir. Duruma göre sekmeler (Tümü / Okunuyor / Okunacak / Bitti), arama ve sıralama vardır. |
-| ✏️ **Güncelle** | "Düzenle" ile tüm bilgiler değiştirilebilir. Kart üzerindeki "Okumaya başla", "+10 sayfa" ve "Bitirdim" butonlarıyla hızlı güncelleme yapılır. |
+| 📋 **Listele** | Kitaplar "Okumaya devam et", "Okuma listem" ve "Bitirdiklerim" raflarında yana kaydırılarak listelenir. Arama ve sıralama vardır. |
+| ✏️ **Güncelle** | Kapağa veya ✎ butonuna tıklayınca tüm bilgiler düzenlenir. ▶ (okumaya başla), +10 sayfa ve ✓ (bitirdim) butonlarıyla hızlı güncelleme yapılır. |
 | 🗑️ **Sil** | "Sil" butonu, onay penceresinden sonra kitabı kaldırır. |
 
 Diğer özellikler:
@@ -22,7 +22,8 @@ Diğer özellikler:
 - Toplam kitap, okunan sayfa ve ortalama puan istatistikleri
 - Veriler **LocalStorage**'da saklanır, sayfa yenilense de kaybolmaz
 - Kapağı olmayan kitaplar için otomatik renkli kapak
-- Mobil uyumlu tasarım
+- Şu an okunan kitabı öne çıkaran vitrin bölümü
+- Koyu tema, mobil uyumlu tasarım
 
 ## Kullanılan teknolojiler
 
@@ -38,18 +39,17 @@ Diğer özellikler:
 ```
 src/
 ├── components/     # Arayüz parçaları
-│   ├── BookCard.tsx        # Tek kitap kartı
 │   ├── BookCover.tsx       # Kapak görseli / otomatik kapak
 │   ├── BookForm.tsx        # Ekleme ve düzenleme formu
-│   ├── BookList.tsx        # Kitap listesi ve boş durum
+│   ├── BookPoster.tsx      # Raftaki tek kitap
 │   ├── BookSearch.tsx      # Open Library arama kutusu
 │   ├── ConfirmDelete.tsx   # Silme onayı
-│   ├── Header.tsx
+│   ├── Header.tsx          # Üst menü, arama, sıralama
+│   ├── Hero.tsx            # Vitrin ve istatistikler
 │   ├── Modal.tsx
+│   ├── Shelf.tsx           # Yana kayan kitap rafı
 │   ├── StarRating.tsx
-│   ├── StatsBar.tsx        # İstatistik kutuları
-│   ├── Toast.tsx           # Bilgi mesajı
-│   └── Toolbar.tsx         # Sekmeler, arama, sıralama
+│   └── Toast.tsx           # Bilgi mesajı
 ├── pages/
 │   └── LibraryPage.tsx     # Ana sayfa
 ├── interfaces/

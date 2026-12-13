@@ -1,70 +1,41 @@
-import type { Book } from '../interfaces/Book'
+import type { Book, BookStatus } from '../interfaces/Book'
 import { coverUrlFromId } from '../services/openLibrary'
+
+type Sample = [string, string, number, number, BookStatus, number, number | null, string?]
+
+const SAMPLES: Sample[] = [
+  ['Suç ve Ceza', 'Fyodor Dostoyevski', 687, 245, 'okunuyor', 0, 9411873],
+  ['Sefiller', 'Victor Hugo', 408, 120, 'okunuyor', 0, 10721474],
+  ['Dönüşüm', 'Franz Kafka', 96, 40, 'okunuyor', 0, 12121659],
+  ['Tutunamayanlar', 'Oğuz Atay', 724, 0, 'okunacak', 0, null],
+  ['Simyacı', 'Paulo Coelho', 188, 0, 'okunacak', 0, 12296155],
+  ['Benim Adım Kırmızı', 'Orhan Pamuk', 536, 0, 'okunacak', 0, 1054459],
+  ['Saatleri Ayarlama Enstitüsü', 'Ahmet Hamdi Tanpınar', 384, 0, 'okunacak', 0, 12354821],
+  ['Beyaz Diş', 'Jack London', 242, 0, 'okunacak', 0, 12208470],
+  ['Kürk Mantolu Madonna', 'Sabahattin Ali', 160, 160, 'bitti', 5, 10848013, 'Raif Efendi ve Maria Puder. Tekrar okunacaklar listesinde.'],
+  ['1984', 'George Orwell', 352, 352, 'bitti', 4, 9267242],
+  ['Küçük Prens', 'Antoine de Saint-Exupéry', 112, 112, 'bitti', 5, 12219639],
+  ['Hayvan Çiftliği', 'George Orwell', 120, 120, 'bitti', 4, 12115318],
+  ['Şeker Portakalı', 'José Mauro de Vasconcelos', 200, 200, 'bitti', 5, 10950908],
+]
 
 export function sampleBooks(): Book[] {
   const now = Date.now()
-  const at = (minutesAgo: number) => new Date(now - minutesAgo * 60_000).toISOString()
 
-  return [
-    {
+  return SAMPLES.map(([title, author, totalPages, currentPage, status, rating, coverId, notes], index) => {
+    const date = new Date(now - index * 60_000).toISOString()
+    return {
       id: crypto.randomUUID(),
-      title: 'Kürk Mantolu Madonna',
-      coverUrl: coverUrlFromId(10848013),
-      author: 'Sabahattin Ali',
-      totalPages: 160,
-      currentPage: 160,
-      status: 'bitti',
-      rating: 5,
-      notes: 'Raif Efendi ve Maria Puder. Tekrar okunacaklar listesinde.',
-      createdAt: at(50),
-      updatedAt: at(50),
-    },
-    {
-      id: crypto.randomUUID(),
-      title: 'Suç ve Ceza',
-      coverUrl: coverUrlFromId(9411873),
-      author: 'Fyodor Dostoyevski',
-      totalPages: 687,
-      currentPage: 245,
-      status: 'okunuyor',
-      rating: 0,
-      createdAt: at(40),
-      updatedAt: at(40),
-    },
-    {
-      id: crypto.randomUUID(),
-      title: 'Simyacı',
-      coverUrl: coverUrlFromId(12296155),
-      author: 'Paulo Coelho',
-      totalPages: 188,
-      currentPage: 0,
-      status: 'okunacak',
-      rating: 0,
-      createdAt: at(30),
-      updatedAt: at(30),
-    },
-    {
-      id: crypto.randomUUID(),
-      title: '1984',
-      coverUrl: coverUrlFromId(9267242),
-      author: 'George Orwell',
-      totalPages: 352,
-      currentPage: 352,
-      status: 'bitti',
-      rating: 4,
-      createdAt: at(20),
-      updatedAt: at(20),
-    },
-    {
-      id: crypto.randomUUID(),
-      title: 'Tutunamayanlar',
-      author: 'Oğuz Atay',
-      totalPages: 724,
-      currentPage: 0,
-      status: 'okunacak',
-      rating: 0,
-      createdAt: at(10),
-      updatedAt: at(10),
-    },
-  ]
+      title,
+      author,
+      totalPages,
+      currentPage,
+      status,
+      rating,
+      coverUrl: coverId ? coverUrlFromId(coverId) : undefined,
+      notes,
+      createdAt: date,
+      updatedAt: date,
+    }
+  })
 }

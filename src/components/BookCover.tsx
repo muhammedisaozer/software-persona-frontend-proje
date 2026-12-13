@@ -29,7 +29,7 @@ export default function BookCover({ title, author, coverUrl, className = '' }: B
 
   if (coverUrl && !failed) {
     return (
-      <div className={`${base} bg-stone-200`}>
+      <div className={`${base} bg-stone-800`}>
         <img
           src={coverUrl}
           alt={`${title} kapağı`}

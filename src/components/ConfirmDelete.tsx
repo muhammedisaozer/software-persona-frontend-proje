@@ -10,15 +10,15 @@ interface ConfirmDeleteProps {
 export default function ConfirmDelete({ book, onConfirm, onCancel }: ConfirmDeleteProps) {
   return (
     <Modal title="Kitabı sil" onClose={onCancel} size="sm">
-      <p className="text-stone-700">
-        <strong className="font-semibold text-stone-900">{book.title}</strong> kitaplığından silinsin mi? Bu işlem geri
+      <p className="text-stone-300">
+        <strong className="font-semibold text-white">{book.title}</strong> kitaplığından silinsin mi? Bu işlem geri
         alınamaz.
       </p>
       <div className="mt-6 flex justify-end gap-2">
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-full px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-200"
+          className="rounded-md px-4 py-2 text-sm font-medium text-stone-300 hover:bg-white/10"
         >
           Vazgeç
         </button>
@@ -26,7 +26,7 @@ export default function ConfirmDelete({ book, onConfirm, onCancel }: ConfirmDele
           type="button"
           onClick={onConfirm}
           autoFocus
-          className="rounded-full bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+          className="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500"
         >
           Evet, sil
         </button>

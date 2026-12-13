@@ -42,8 +42,8 @@ export default function BookSearch({ onSelect }: BookSearchProps) {
   }
 
   return (
-    <div className="rounded-xl border border-orange-200 bg-orange-50/60 p-3">
-      <label className="block text-xs font-semibold uppercase tracking-wide text-orange-900" htmlFor="book-search">
+    <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+      <label className="block text-xs font-semibold uppercase tracking-wide text-red-400" htmlFor="book-search">
         Hızlı doldur · Open Library'de ara
       </label>
       <input
@@ -53,30 +53,30 @@ export default function BookSearch({ onSelect }: BookSearchProps) {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Örn. Sefiller, Orhan Pamuk…"
         autoComplete="off"
-        className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-orange-800 focus:ring-2 focus:ring-orange-800/20"
+        className="mt-1.5 w-full rounded-lg border border-white/15 bg-stone-950 px-3 py-2 text-sm text-white placeholder:text-stone-500 outline-none focus:border-white/50"
       />
 
-      {status === 'loading' && <p className="mt-2 text-xs text-stone-500">Aranıyor…</p>}
-      {status === 'error' && <p className="mt-2 text-xs text-red-700">Arama yapılamadı. Bilgileri elle girebilirsin.</p>}
-      {status === 'done' && visible.length === 0 && <p className="mt-2 text-xs text-stone-500">Sonuç bulunamadı.</p>}
+      {status === 'loading' && <p className="mt-2 text-xs text-stone-400">Aranıyor…</p>}
+      {status === 'error' && <p className="mt-2 text-xs text-red-400">Arama yapılamadı. Bilgileri elle girebilirsin.</p>}
+      {status === 'done' && visible.length === 0 && <p className="mt-2 text-xs text-stone-400">Sonuç bulunamadı.</p>}
 
       {visible.length > 0 && (
-        <ul className="mt-2 max-h-56 divide-y divide-stone-100 overflow-y-auto rounded-lg border border-stone-200 bg-white">
+        <ul className="mt-2 max-h-56 divide-y divide-white/5 overflow-y-auto rounded-lg border border-white/10 bg-stone-950">
           {visible.map((r) => (
             <li key={r.key}>
               <button
                 type="button"
                 onClick={() => pick(r)}
-                className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-orange-50"
+                className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-white/10"
               >
                 {r.coverUrl ? (
                   <img src={r.coverUrl} alt="" className="h-12 w-8 shrink-0 rounded-sm object-cover" />
                 ) : (
-                  <span className="h-12 w-8 shrink-0 rounded-sm bg-stone-200" />
+                  <span className="h-12 w-8 shrink-0 rounded-sm bg-stone-800" />
                 )}
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-stone-900">{r.title}</span>
-                  <span className="block truncate text-xs text-stone-500">
+                  <span className="block truncate text-sm font-semibold text-white">{r.title}</span>
+                  <span className="block truncate text-xs text-stone-400">
                     {r.author}
                     {r.year ? ` · ${r.year}` : ''}
                     {r.totalPages ? ` · ${r.totalPages} sayfa` : ''}

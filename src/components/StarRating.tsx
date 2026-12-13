@@ -11,7 +11,7 @@ export default function StarRating({ value, onChange, size = 'md' }: StarRatingP
     <div className="flex items-center gap-0.5" role={onChange ? 'radiogroup' : 'img'} aria-label={`Puan: ${value} / 5`}>
       {[1, 2, 3, 4, 5].map((star) => {
         const filled = star <= value
-        const className = `${textSize} leading-none ${filled ? 'text-amber-500' : 'text-stone-300'}`
+        const className = `${textSize} leading-none ${filled ? 'text-amber-500' : 'text-stone-600'}`
 
         if (!onChange) {
           return (

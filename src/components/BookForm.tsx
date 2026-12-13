@@ -24,7 +24,7 @@ const EMPTY: BookInput = {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-orange-800 focus:ring-2 focus:ring-orange-800/20'
+  'w-full rounded-lg border border-white/15 bg-stone-950 px-3 py-2 text-sm text-white placeholder:text-stone-500 outline-none focus:border-white/50'
 
 export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
   const isEdit = Boolean(book)
@@ -89,15 +89,15 @@ export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
         </div>
 
         <fieldset>
-          <legend className="mb-1.5 text-sm font-medium text-stone-700">Durum</legend>
+          <legend className="mb-1.5 text-sm font-medium text-stone-300">Durum</legend>
           <div className="grid grid-cols-3 gap-2">
             {(Object.keys(STATUS_LABELS) as BookStatus[]).map((status) => (
               <label
                 key={status}
                 className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium transition ${
                   form.status === status
-                    ? 'border-orange-800 bg-orange-900 text-amber-50'
-                    : 'border-stone-300 bg-white text-stone-700 hover:border-stone-400'
+                    ? 'border-red-600 bg-red-600 text-white'
+                    : 'border-white/15 bg-stone-950 text-stone-300 hover:border-white/40'
                 }`}
               >
                 <input
@@ -137,7 +137,7 @@ export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
           )}
           {form.status === 'bitti' && (
             <div>
-              <span className="mb-1 block text-sm font-medium text-stone-700">Puanın</span>
+              <span className="mb-1 block text-sm font-medium text-stone-300">Puanın</span>
               <StarRating value={form.rating} onChange={(v) => set('rating', v)} />
             </div>
           )}
@@ -163,17 +163,17 @@ export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
           />
         </Field>
 
-        <div className="flex justify-end gap-2 border-t border-stone-200 pt-4">
+        <div className="flex justify-end gap-2 border-t border-white/10 pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-200"
+            className="rounded-md px-4 py-2 text-sm font-medium text-stone-300 hover:bg-white/10"
           >
             Vazgeç
           </button>
           <button
             type="submit"
-            className="rounded-full bg-orange-900 px-5 py-2 text-sm font-semibold text-amber-50 hover:bg-orange-800"
+            className="rounded-md bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-500"
           >
             {isEdit ? 'Değişiklikleri kaydet' : 'Kitaplığa ekle'}
           </button>
@@ -186,9 +186,9 @@ export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-stone-700">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-stone-300">{label}</span>
       {children}
-      {error && <span className="mt-1 block text-xs text-red-700">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-red-400">{error}</span>}
     </label>
   )
 }

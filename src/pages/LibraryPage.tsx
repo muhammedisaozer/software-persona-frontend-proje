@@ -1,20 +1,25 @@
 import { useCallback, useMemo, useState } from 'react'
 import BookForm from '../components/BookForm'
-import BookList from '../components/BookList'
 import ConfirmDelete from '../components/ConfirmDelete'
 import Header from '../components/Header'
-import StatsBar from '../components/StatsBar'
+import Hero from '../components/Hero'
+import Shelf from '../components/Shelf'
 import Toast from '../components/Toast'
-import Toolbar from '../components/Toolbar'
 import { useBooks } from '../hooks/useBooks'
-import type { Book, BookInput, SortOption, StatusFilter } from '../interfaces/Book'
+import type { Book, BookInput, SortOption } from '../interfaces/Book'
 
 type Dialog = { type: 'none' } | { type: 'add' } | { type: 'edit'; book: Book } | { type: 'delete'; book: Book }
+
+const SORTERS: Record<SortOption, (a: Book, b: Book) => number> = {
+  yeni: (a, b) => b.createdAt.localeCompare(a.createdAt),
+  baslik: (a, b) => a.title.localeCompare(b.title, 'tr'),
+  yazar: (a, b) => a.author.localeCompare(b.author, 'tr'),
+  puan: (a, b) => b.rating - a.rating,
+}
 
 export default function LibraryPage() {
   const { books, addBook, updateBook, deleteBook } = useBooks()
 
-  const [filter, setFilter] = useState<StatusFilter>('tumu')
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<SortOption>('yeni')
   const [dialog, setDialog] = useState<Dialog>({ type: 'none' })
@@ -23,32 +28,26 @@ export default function LibraryPage() {
   const closeDialog = () => setDialog({ type: 'none' })
   const clearToast = useCallback(() => setToast(null), [])
 
-  const counts = useMemo(
-    () => ({
-      tumu: books.length,
-      okunacak: books.filter((b) => b.status === 'okunacak').length,
-      okunuyor: books.filter((b) => b.status === 'okunuyor').length,
-      bitti: books.filter((b) => b.status === 'bitti').length,
-    }),
-    [books],
-  )
-
   const visibleBooks = useMemo(() => {
     const q = search.trim().toLocaleLowerCase('tr')
-    const filtered = books.filter(
-      (b) =>
-        (filter === 'tumu' || b.status === filter) &&
-        (!q || b.title.toLocaleLowerCase('tr').includes(q) || b.author.toLocaleLowerCase('tr').includes(q)),
-    )
+    const filtered = q
+      ? books.filter(
+          (b) => b.title.toLocaleLowerCase('tr').includes(q) || b.author.toLocaleLowerCase('tr').includes(q),
+        )
+      : books
+    return [...filtered].sort(SORTERS[sort])
+  }, [books, search, sort])
 
-    const compare: Record<SortOption, (a: Book, b: Book) => number> = {
-      yeni: (a, b) => b.createdAt.localeCompare(a.createdAt),
-      baslik: (a, b) => a.title.localeCompare(b.title, 'tr'),
-      yazar: (a, b) => a.author.localeCompare(b.author, 'tr'),
-      puan: (a, b) => b.rating - a.rating,
-    }
-    return [...filtered].sort(compare[sort])
-  }, [books, filter, search, sort])
+  const featured = useMemo(() => {
+    const byUpdate = [...books].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    return byUpdate.find((b) => b.status === 'okunuyor') ?? byUpdate.find((b) => b.status === 'okunacak')
+  }, [books])
+
+  const shelves = [
+    { title: 'Okumaya devam et', books: visibleBooks.filter((b) => b.status === 'okunuyor') },
+    { title: 'Okuma listem', books: visibleBooks.filter((b) => b.status === 'okunacak') },
+    { title: 'Bitirdiklerim', books: visibleBooks.filter((b) => b.status === 'bitti') },
+  ]
 
   function handleSubmit(input: BookInput) {
     if (dialog.type === 'edit') {
@@ -73,34 +72,43 @@ export default function LibraryPage() {
     closeDialog()
   }
 
+  const shelfActions = {
+    onEdit: (book: Book) => setDialog({ type: 'edit', book }),
+    onDelete: (book: Book) => setDialog({ type: 'delete', book }),
+    onQuickUpdate: handleQuickUpdate,
+  }
+
   return (
-    <div className="min-h-screen">
-      <Header onAddClick={() => setDialog({ type: 'add' })} />
+    <div className="min-h-screen overflow-x-hidden">
+      <Header
+        onAddClick={() => setDialog({ type: 'add' })}
+        search={search}
+        onSearchChange={setSearch}
+        sort={sort}
+        onSortChange={setSort}
+      />
 
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        <StatsBar books={books} />
+      <Hero
+        book={featured}
+        books={books}
+        onEdit={shelfActions.onEdit}
+        onQuickUpdate={handleQuickUpdate}
+        onAddClick={() => setDialog({ type: 'add' })}
+      />
 
-        <Toolbar
-          filter={filter}
-          onFilterChange={setFilter}
-          counts={counts}
-          search={search}
-          onSearchChange={setSearch}
-          sort={sort}
-          onSortChange={setSort}
-        />
+      <main className="mx-auto max-w-[1400px] space-y-8 pb-12">
+        {shelves.map((shelf) => (
+          <Shelf key={shelf.title} title={shelf.title} books={shelf.books} {...shelfActions} />
+        ))}
 
-        <BookList
-          books={visibleBooks}
-          hasAnyBooks={books.length > 0}
-          onEdit={(book) => setDialog({ type: 'edit', book })}
-          onDelete={(book) => setDialog({ type: 'delete', book })}
-          onQuickUpdate={handleQuickUpdate}
-          onAddClick={() => setDialog({ type: 'add' })}
-        />
+        {search && visibleBooks.length === 0 && (
+          <p className="px-4 py-10 text-center text-stone-400 sm:px-8">
+            “{search}” için sonuç bulunamadı.
+          </p>
+        )}
       </main>
 
-      <footer className="py-8 text-center text-xs text-stone-400">
+      <footer className="border-t border-white/10 py-8 text-center text-xs text-stone-500">
         Veriler tarayıcında (LocalStorage) saklanır · Kapaklar: Open Library
       </footer>
 
