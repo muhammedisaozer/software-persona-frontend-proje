@@ -3,9 +3,9 @@
 # Kitaplığım
 
 Okuduğun, okumakta olduğun ve okumak istediğin kitapları takip edebileceğin bir kitaplık uygulaması.
-Web Geliştirme; JavaScript eğitimi bitirme projesi olarak hazırlanmıştır.
+Software Persona **Web Geliştirme; JavaScript** eğitimi bitirme projesi olarak hazırlanmıştır.
 
-🔗 **Canlı demo:** _Netlify linki buraya eklenecek_
+🔗 **Canlı demo:** https://software-persona-frontend-proje.netlify.app
 
 ![Kitaplığım ekran görüntüsü](screenshots/kitapligim.png)
 
