@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { Book, BookInput, BookSearchResult, BookStatus } from '../interfaces/Book'
-import { STATUS_LABELS } from '../interfaces/Book'
+import type { Book, BookInput, BookSearchResult, BookStatus, Genre } from '../interfaces/Book'
+import { GENRES, STATUS_LABELS } from '../interfaces/Book'
 import BookCover from './BookCover'
 import BookSearch from './BookSearch'
 import Modal from './Modal'
@@ -87,6 +87,21 @@ export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
             </Field>
           </div>
         </div>
+
+        <Field label="Tür">
+          <select
+            className={inputClass}
+            value={form.genre ?? ''}
+            onChange={(e) => set('genre', (e.target.value || undefined) as Genre | undefined)}
+          >
+            <option value="">Seçilmedi</option>
+            {GENRES.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+        </Field>
 
         <fieldset>
           <legend className="mb-1.5 text-sm font-medium text-stone-300">Durum</legend>

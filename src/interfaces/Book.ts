@@ -1,9 +1,29 @@
 export type BookStatus = 'okunacak' | 'okunuyor' | 'bitti'
 
+export const GENRES = [
+  'Roman',
+  'Klasik',
+  'Distopya',
+  'Bilim Kurgu',
+  'Fantastik',
+  'Macera',
+  'Polisiye',
+  'Tarih',
+  'Felsefe',
+  'Biyografi',
+  'Kişisel Gelişim',
+  'Şiir',
+  'Çocuk',
+  'Diğer',
+] as const
+
+export type Genre = (typeof GENRES)[number]
+
 export interface Book {
   id: string
   title: string
   author: string
+  genre?: Genre
   totalPages: number
   currentPage: number
   status: BookStatus
@@ -16,9 +36,19 @@ export interface Book {
 
 export type BookInput = Omit<Book, 'id' | 'createdAt' | 'updatedAt'>
 
-export type StatusFilter = BookStatus | 'tumu'
-
 export type SortOption = 'yeni' | 'baslik' | 'yazar' | 'puan'
+
+export interface ReadingLogEntry {
+  id: string
+  bookId: string
+  date: string
+  pages: number
+}
+
+export interface ReadingGoal {
+  year: number
+  pages: number
+}
 
 export interface BookSearchResult {
   key: string

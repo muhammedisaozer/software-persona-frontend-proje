@@ -1,20 +1,40 @@
-import type { Book } from '../interfaces/Book'
-import { sampleBooks } from './sampleBooks'
+import type { Book, ReadingGoal, ReadingLogEntry } from '../interfaces/Book'
+import { sampleBooks, sampleGoal, sampleLog } from './sampleBooks'
 
-const STORAGE_KEY = 'kitapligim.books'
+const KEYS = {
+  books: 'kitapligim.books',
+  log: 'kitapligim.log',
+  goal: 'kitapligim.goal',
+}
 
-export function loadBooks(): Book[] {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (raw === null) return sampleBooks()
-
+function read<T>(key: string, fallback: () => T): T {
+  const raw = localStorage.getItem(key)
+  if (raw === null) return fallback()
   try {
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? (parsed as Book[]) : []
+    return JSON.parse(raw) as T
   } catch {
-    return []
+    return fallback()
   }
 }
 
-export function saveBooks(books: Book[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(books))
+function write(key: string, value: unknown): void {
+  localStorage.setItem(key, JSON.stringify(value))
 }
+
+let firstVisitBooks: Book[] | null = null
+
+export function loadBooks(): Book[] {
+  return read(KEYS.books, () => (firstVisitBooks = sampleBooks()))
+}
+
+export function loadLog(): ReadingLogEntry[] {
+  return read(KEYS.log, () => (firstVisitBooks ? sampleLog(firstVisitBooks) : []))
+}
+
+export function loadGoal(): ReadingGoal | null {
+  return read(KEYS.goal, () => (firstVisitBooks ? sampleGoal() : null))
+}
+
+export const saveBooks = (books: Book[]) => write(KEYS.books, books)
+export const saveLog = (log: ReadingLogEntry[]) => write(KEYS.log, log)
+export const saveGoal = (goal: ReadingGoal | null) => write(KEYS.goal, goal)

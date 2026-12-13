@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Book, BookInput } from '../interfaces/Book'
 import BookCover from './BookCover'
 import StarRating from './StarRating'
@@ -14,10 +15,9 @@ export default function BookPoster({ book, onEdit, onDelete, onQuickUpdate }: Bo
 
   return (
     <article className="group w-36 shrink-0 snap-start sm:w-44">
-      <button
-        type="button"
-        onClick={() => onEdit(book)}
-        aria-label={`${book.title} kitabını düzenle`}
+      <Link
+        to={`/kitap/${book.id}`}
+        aria-label={`${book.title} detayları`}
         className="relative block w-full rounded-md outline-none transition duration-300 group-hover:scale-105 focus-visible:ring-2 focus-visible:ring-white"
       >
         <BookCover title={book.title} author={book.author} coverUrl={book.coverUrl} className="w-full" />
@@ -32,11 +32,13 @@ export default function BookPoster({ book, onEdit, onDelete, onQuickUpdate }: Bo
             ✓ Bitti
           </span>
         )}
-      </button>
+      </Link>
 
       <div className="mt-2.5 px-0.5">
         <h4 className="truncate text-sm font-semibold text-white" title={book.title}>
-          {book.title}
+          <Link to={`/kitap/${book.id}`} className="hover:underline">
+            {book.title}
+          </Link>
         </h4>
         <p className="truncate text-xs text-stone-400">{book.author}</p>
 

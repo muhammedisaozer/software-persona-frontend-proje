@@ -1,15 +1,17 @@
+import { Link } from 'react-router'
+
 interface LogoProps {
   className?: string
 }
 
 export default function Logo({ className = '' }: LogoProps) {
   return (
-    <a href="/" className={`group flex items-center gap-2.5 ${className}`} aria-label="Kitaplığım ana sayfa">
+    <Link to="/" className={`group flex items-center gap-2.5 ${className}`} aria-label="Kitaplığım ana sayfa">
       <LogoMark className="h-9 w-9 transition-transform duration-300 group-hover:-rotate-3 sm:h-10 sm:w-10" />
       <span className="font-display text-[2rem] leading-none tracking-wide text-red-600 drop-shadow-[0_2px_8px_rgba(220,38,38,0.35)] sm:text-[2.4rem]">
         KİTAPLIĞIM
       </span>
-    </a>
+    </Link>
   )
 }
 
