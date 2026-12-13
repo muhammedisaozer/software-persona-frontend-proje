@@ -26,7 +26,7 @@ export default function Modal({ title, onClose, children, size = 'lg' }: ModalPr
         if (e.target === dialogRef.current) onClose()
       }}
       aria-label={title}
-      className={`m-auto w-[calc(100%-2rem)] rounded-2xl bg-stone-900 p-0 text-stone-100 shadow-2xl ring-1 ring-white/10 backdrop:bg-black/70 backdrop:backdrop-blur-sm ${
+      className={`m-auto w-[calc(100%-2rem)] rounded-2xl bg-stone-800 p-0 text-stone-100 shadow-2xl ring-1 ring-white/10 backdrop:bg-black/70 backdrop:backdrop-blur-sm ${
         size === 'sm' ? 'max-w-sm' : 'max-w-xl'
       }`}
     >

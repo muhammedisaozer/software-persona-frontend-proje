@@ -34,8 +34,8 @@ export default function Hero({ book, books, onEdit, onQuickUpdate, onAddClick }:
           className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-3xl saturate-150"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-950/70 to-stone-950/10" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-stone-950 to-transparent" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-r from-page via-page/70 to-page/10" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-page to-transparent" aria-hidden />
 
       <div className="relative mx-auto flex max-w-[1400px] items-end gap-8 px-4 sm:px-8">
         {book ? (

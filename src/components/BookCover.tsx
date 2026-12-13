@@ -25,7 +25,7 @@ function paletteFor(text: string) {
 
 export default function BookCover({ title, author, coverUrl, className = '' }: BookCoverProps) {
   const [failed, setFailed] = useState(false)
-  const base = `relative aspect-[2/3] overflow-hidden rounded-md shadow-md ${className}`
+  const base = `relative aspect-[2/3] overflow-hidden rounded-md shadow-lg shadow-black/40 ring-1 ring-white/20 ${className}`
 
   if (coverUrl && !failed) {
     return (

@@ -53,7 +53,7 @@ export default function BookSearch({ onSelect }: BookSearchProps) {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Örn. Sefiller, Orhan Pamuk…"
         autoComplete="off"
-        className="mt-1.5 w-full rounded-lg border border-white/15 bg-stone-950 px-3 py-2 text-sm text-white placeholder:text-stone-500 outline-none focus:border-white/50"
+        className="mt-1.5 w-full rounded-lg border border-white/15 bg-stone-900 px-3 py-2 text-sm text-white placeholder:text-stone-500 outline-none focus:border-white/50"
       />
 
       {status === 'loading' && <p className="mt-2 text-xs text-stone-400">Aranıyor…</p>}
@@ -61,7 +61,7 @@ export default function BookSearch({ onSelect }: BookSearchProps) {
       {status === 'done' && visible.length === 0 && <p className="mt-2 text-xs text-stone-400">Sonuç bulunamadı.</p>}
 
       {visible.length > 0 && (
-        <ul className="mt-2 max-h-56 divide-y divide-white/5 overflow-y-auto rounded-lg border border-white/10 bg-stone-950">
+        <ul className="mt-2 max-h-56 divide-y divide-white/5 overflow-y-auto rounded-lg border border-white/10 bg-stone-900">
           {visible.map((r) => (
             <li key={r.key}>
               <button

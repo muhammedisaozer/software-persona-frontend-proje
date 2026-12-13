@@ -24,7 +24,7 @@ const EMPTY: BookInput = {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-white/15 bg-stone-950 px-3 py-2 text-sm text-white placeholder:text-stone-500 outline-none focus:border-white/50'
+  'w-full rounded-lg border border-white/15 bg-stone-900 px-3 py-2 text-sm text-white placeholder:text-stone-500 outline-none focus:border-white/50'
 
 export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
   const isEdit = Boolean(book)
@@ -97,7 +97,7 @@ export default function BookForm({ book, onSubmit, onClose }: BookFormProps) {
                 className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium transition ${
                   form.status === status
                     ? 'border-red-600 bg-red-600 text-white'
-                    : 'border-white/15 bg-stone-950 text-stone-300 hover:border-white/40'
+                    : 'border-white/15 bg-stone-900 text-stone-300 hover:border-white/40'
                 }`}
               >
                 <input

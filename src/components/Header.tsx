@@ -29,7 +29,7 @@ export default function Header({ onAddClick, search, onSearchChange, sort, onSor
   return (
     <header
       className={`fixed inset-x-0 top-0 z-30 transition-colors duration-300 ${
-        scrolled ? 'bg-stone-950/95 shadow-lg shadow-black/40 backdrop-blur' : 'bg-gradient-to-b from-black/80 to-transparent'
+        scrolled ? 'bg-page/95 shadow-lg shadow-black/40 backdrop-blur' : 'bg-gradient-to-b from-black/80 to-transparent'
       }`}
     >
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-3 px-4 py-3 sm:px-8 sm:py-4">
