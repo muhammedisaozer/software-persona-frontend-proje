@@ -5,7 +5,7 @@
 Okuduğun, okumakta olduğun ve okumak istediğin kitapları takip edebileceğin bir kitaplık uygulaması.
 Software Persona **Web Geliştirme; JavaScript** eğitimi bitirme projesi olarak hazırlanmıştır.
 
-🔗 **Canlı demo:** https://software-persona-frontend-proje.netlify.app
+🔗 **Canlı demo:** https://okuma-kitapligim.netlify.app
 
 ![Kitaplığım ekran görüntüsü](screenshots/kitapligim.png)
 
